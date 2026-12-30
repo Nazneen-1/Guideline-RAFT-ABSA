@@ -1,0 +1,30 @@
+{
+  "aspect_contrastive_ft": {
+    "FullCoverage@1": 0.688,
+    "FullCoverage@3": 0.961,
+    "FullCoverage@5": 1.0,
+    "RareCategory_Recall@3": {},
+    "Recall@1": 0.7016,
+    "Recall@3": 0.9681,
+    "Recall@5": 1.0,
+    "train_seconds": 8.8
+  },
+  "tfidf_baseline": {
+    "FullCoverage@1": 0.3036,
+    "FullCoverage@3": 0.6351,
+    "FullCoverage@5": 1.0,
+    "RareCategory_Recall@3": {},
+    "Recall@1": 0.3645,
+    "Recall@3": 0.6902,
+    "Recall@5": 1.0
+  },
+  "zeroshot_dense": {
+    "FullCoverage@1": 0.4596,
+    "FullCoverage@3": 0.8245,
+    "FullCoverage@5": 1.0,
+    "RareCategory_Recall@3": {},
+    "Recall@1": 0.4761,
+    "Recall@3": 0.8519,
+    "Recall@5": 1.0
+  }
+}

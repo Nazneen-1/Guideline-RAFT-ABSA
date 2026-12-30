@@ -1,0 +1,27 @@
+[
+  {
+    "category": "FOOD",
+    "definition": "Food and drinks in general, specific dishes, taste, quality, and portions.",
+    "boundary_rules": "Use FOOD (not PRICE) for taste/quality/selection of dishes or drinks."
+  },
+  {
+    "category": "SERVICE",
+    "definition": "Ratings on service in general, staff attitude, waiting times, and takeaway.",
+    "boundary_rules": "Use SERVICE for staff friendliness, attentiveness, and speed."
+  },
+  {
+    "category": "PRICE",
+    "definition": "General pricing level or prices of food, drinks, or restaurant services.",
+    "boundary_rules": "Use PRICE whenever cost, expensiveness, or value-for-money is mentioned."
+  },
+  {
+    "category": "AMBIENCE",
+    "definition": "Atmosphere inside and outside the restaurant, facilities, and general noise level.",
+    "boundary_rules": "Use AMBIENCE (not GENERAL-IMPRESSION) for decor, seating, or atmosphere."
+  },
+  {
+    "category": "GENERAL-IMPRESSION",
+    "definition": "Opinions on the restaurant as a whole without focus on a specific aspect category.",
+    "boundary_rules": "Use GENERAL-IMPRESSION for overall recommendations or holistic impressions."
+  }
+]

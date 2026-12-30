@@ -36,8 +36,9 @@ env/
 *.toc
 
 # Local inputs, generated outputs and private research files
-/data/
-/results/
+/data/**/*.tsv
+/results/approach_b/*
+!/results/approach_b/guideline_memory_*_acsa.json
 /baselines/
 /conference_paper_final/
 /ReviewOutput/

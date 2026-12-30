@@ -1,0 +1,45 @@
+{
+  "aspect_contrastive_ft": {
+    "FullCoverage@1": 0.6695,
+    "FullCoverage@3": 0.9165,
+    "FullCoverage@5": 0.9761,
+    "RareCategory_Recall@3": {
+      "DRINKS#PRICES": 0.6667,
+      "FOOD#STYLE_OPTIONS": 0.8125,
+      "LOCATION#GENERAL": 0.4615,
+      "RESTAURANT#MISCELLANEOUS": 0.6667
+    },
+    "Recall@1": 0.6891,
+    "Recall@3": 0.9314,
+    "Recall@5": 0.9798,
+    "train_seconds": 91.3
+  },
+  "tfidf_baseline": {
+    "FullCoverage@1": 0.2317,
+    "FullCoverage@3": 0.3407,
+    "FullCoverage@5": 0.3816,
+    "RareCategory_Recall@3": {
+      "DRINKS#PRICES": 1.0,
+      "FOOD#STYLE_OPTIONS": 0.3333,
+      "LOCATION#GENERAL": 0.6154,
+      "RESTAURANT#MISCELLANEOUS": 0.1515
+    },
+    "Recall@1": 0.2853,
+    "Recall@3": 0.4145,
+    "Recall@5": 0.4697
+  },
+  "zeroshot_dense": {
+    "FullCoverage@1": 0.3629,
+    "FullCoverage@3": 0.6848,
+    "FullCoverage@5": 0.8382,
+    "RareCategory_Recall@3": {
+      "DRINKS#PRICES": 1.0,
+      "FOOD#STYLE_OPTIONS": 0.5417,
+      "LOCATION#GENERAL": 0.9231,
+      "RESTAURANT#MISCELLANEOUS": 0.697
+    },
+    "Recall@1": 0.4105,
+    "Recall@3": 0.716,
+    "Recall@5": 0.8641
+  }
+}

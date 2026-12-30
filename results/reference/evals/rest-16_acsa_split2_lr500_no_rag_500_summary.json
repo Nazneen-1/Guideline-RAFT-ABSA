@@ -1,0 +1,16 @@
+{
+  "dataset": "rest-16",
+  "empty_predictions": 0,
+  "eval_samples": 284,
+  "inference_seconds": 59.15,
+  "low_resource_setting": 500,
+  "macro_f1": 0.6664,
+  "micro_f1": 0.7882,
+  "original_split": false,
+  "retrieval_seconds": 0.0,
+  "split": 2,
+  "tag": "no_rag_500",
+  "task": "acsa",
+  "total_seconds": 59.15,
+  "unparsed_predictions": 1
+}

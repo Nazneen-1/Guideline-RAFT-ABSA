@@ -1,0 +1,16 @@
+{
+  "dataset": "rest-16",
+  "empty_predictions": 0,
+  "eval_samples": 284,
+  "inference_seconds": 93.66,
+  "low_resource_setting": 50,
+  "macro_f1": 0.5483,
+  "micro_f1": 0.6881,
+  "original_split": false,
+  "retrieval_seconds": 0.19,
+  "split": 1,
+  "tag": "raft_k3_toperr0_50_s202",
+  "task": "acsa",
+  "total_seconds": 93.85,
+  "unparsed_predictions": 4
+}

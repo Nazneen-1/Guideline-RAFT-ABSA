@@ -1,0 +1,16 @@
+{
+  "dataset": "GERestaurant",
+  "empty_predictions": 1,
+  "eval_samples": 359,
+  "inference_seconds": 57.77,
+  "low_resource_setting": 500,
+  "macro_f1": 0.7433,
+  "micro_f1": 0.794,
+  "original_split": false,
+  "retrieval_seconds": 0.0,
+  "split": 2,
+  "tag": "no_rag_500",
+  "task": "acsa",
+  "total_seconds": 57.77,
+  "unparsed_predictions": 0
+}

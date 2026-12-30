@@ -13,11 +13,11 @@ python analysis/audit_three_seeds.py
 python scripts/replay_metrics.py
 ```
 
-[reference.json](metrics/reference.json) stores 91 evaluation summaries, 91 category metric tables and 44 retriever reports indexed by their relative output paths. Keeping them apart from results/ prevents a new experiment from treating them as completed runs. The audit implements an exact sign enumeration after rounding differences. Its p-values can differ from the CV runner's SciPy Wilcoxon calculation.
+[reference.json](metrics/reference.json) stores 91 evaluation summaries, 91 category metric tables and 44 retriever reports indexed by their relative output paths. The [individual results](results/reference/) are separate from the training cache in results/approach_b/. Replay checks both copies for consistency. The audit implements an exact sign enumeration after rounding differences. Its p-values can differ from the CV runner's SciPy Wilcoxon calculation.
 
 ## 2. Set up training
 
-Create an isolated environment with Python 3.10. Install the matching CUDA builds of torch 2.11.0 and torchvision 0.26.0 (local builds used CUDA 12.8). Use an NVIDIA GPU with BF16 support and enough memory for the 4-bit model, activations and adapters. The recorded versions describe the original installation. A fresh install and GPU retraining have not been verified.
+Create an isolated environment with Python 3.10. Install the matching CUDA builds of torch 2.11.0 and torchvision 0.26.0 (local builds used CUDA 12.8). Use an NVIDIA GPU with BF16 support and enough memory for the 4-bit model, activations and adapters. A fresh Windows installation passed the dependency checks, CUDA test and archived score replay with Python 3.10.11 and CUDA 12.8. On Windows, use a short checkout path to avoid filename length errors when installing PyTorch. Full GPU retraining remains unverified.
 
 ```sh
 python -m venv .venv
@@ -28,10 +28,10 @@ python -m pip check
 
 For RAFT alone use requirements.txt instead. Use a Jupyter client with the environment's ipykernel for notebooks. See [README](README.md) for model IDs and dataset terms. Obtain access to the base model and both encoders under their respective licenses. Historical model revision IDs were not recorded. Keep credentials outside this repository.
 
-Obtain the authorized [processed data directory at the upstream revision](https://github.com/JakobFehle/Fine-Tuning-LLMs-for-ABSA/tree/ccb7736e971c5999a09489de79cdbe1d1b265068/data). Pass the directory containing rest-16 and GERestaurant below. The helper checks 76 SHA-256 digests after normalizing CRLF. It refuses to replace differing files. Without an argument it checks the local copy.
+Use the [data setup guide](data/) to review terms. Download with the command below or obtain the authorized [processed data directory at the upstream revision](https://github.com/JakobFehle/Fine-Tuning-LLMs-for-ABSA/tree/ccb7736e971c5999a09489de79cdbe1d1b265068/data). For offline setup, replace `--download` with the path to the directory containing rest-16 and GERestaurant. The helper checks 76 SHA-256 digests after normalizing CRLF. It refuses to replace differing files. Without an argument it checks the local copy.
 
 ```sh
-python scripts/prepare_data.py "/path/to/authorized/data"
+python scripts/prepare_data.py --download
 python scripts/prepare_data.py
 python scripts/test_pipeline.py
 python scripts/check_splits.py
@@ -72,7 +72,7 @@ python scripts/reproduce.py ablations
 
 ## 5. Publication changes and verification
 
-Modified 2026-12-30 under [GPL version 3](LICENSE). See [upstream credit and modification notice](README.md#attribution-and-license). This edition clears notebook outputs, fixes report links, initializes retriever random generators, rejects missing matching retrievers and incomplete fold pairs, and adds preparation, replay and experiment runners.
+Modified 2026-12-30 under [GPL version 3](LICENSE). See [upstream credit and modification notice](README.md#attribution-and-license). This edition clears notebook outputs, fixes report links, initializes retriever random generators, rejects missing matching retrievers and incomplete fold pairs, and adds preparation, replay and experiment runners. The data helper fetches the pinned splits, and replay checks the individual result files and all eight fold tables.
 
 The original English lr50_s2 summary contained only seed 42. The distributed copy was recomputed from five complete paired folds for each of seeds 42 and 100. Its n_folds field counts ten seed-fold pairs across five distinct folds. The pooled micro-F1 means are 66.74 and 68.32. Repeated folds are dependent, so pooled p-values should not be interpreted as ten independent observations. The current three-seed run includes the complete seed 202. The two-seed file remains available for comparison.
 

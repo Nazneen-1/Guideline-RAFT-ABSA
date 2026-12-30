@@ -1,0 +1,62 @@
+[
+  {
+    "category": "AMBIENCE#GENERAL",
+    "definition": "Atmosphere inside and outside the restaurant, decor, seating, facilities, and general noise level.",
+    "boundary_rules": "Use AMBIENCE#GENERAL (not RESTAURANT#MISCELLANEOUS) for physical environment, lighting, music, cleanliness, or crowding. Use LOCATION#GENERAL for neighborhood/view/parking."
+  },
+  {
+    "category": "DRINKS#PRICES",
+    "definition": "General pricing level or value-for-money specifically of drinks (wine, cocktails, beer, coffee).",
+    "boundary_rules": "Use DRINKS#PRICES (not FOOD#PRICES or RESTAURANT#PRICES) whenever price comments explicitly target beverages."
+  },
+  {
+    "category": "DRINKS#QUALITY",
+    "definition": "Taste, freshness, preparation, or quality of drinks.",
+    "boundary_rules": "Use DRINKS#QUALITY (not DRINKS#STYLE_OPTIONS) for how good/bad a drink tastes; use DRINKS#STYLE_OPTIONS for drink menu variety or portion size."
+  },
+  {
+    "category": "DRINKS#STYLE_OPTIONS",
+    "definition": "Selection, variety, availability, or portion/serving style of drinks and the drinks menu.",
+    "boundary_rules": "Use DRINKS#STYLE_OPTIONS (not DRINKS#QUALITY) for drink list breadth, pairing options, or pour size."
+  },
+  {
+    "category": "FOOD#PRICES",
+    "definition": "General pricing level or value-for-money specifically of food dishes.",
+    "boundary_rules": "Use FOOD#PRICES (not RESTAURANT#PRICES) when price comments refer to specific dishes or food items rather than the overall bill."
+  },
+  {
+    "category": "FOOD#QUALITY",
+    "definition": "Taste, freshness, seasoning, temperature, and cooking quality of food dishes.",
+    "boundary_rules": "Use FOOD#QUALITY (not FOOD#STYLE_OPTIONS) for flavor, freshness, or preparation; use FOOD#STYLE_OPTIONS for portion size, presentation, or menu variety."
+  },
+  {
+    "category": "FOOD#STYLE_OPTIONS",
+    "definition": "Selection of food, menu variety, vegetarian/dietary options, portion size, and plating/presentation.",
+    "boundary_rules": "Use FOOD#STYLE_OPTIONS (not FOOD#QUALITY) for menu choices, dish variety, or portion size."
+  },
+  {
+    "category": "LOCATION#GENERAL",
+    "definition": "Location of the restaurant, neighborhood convenience, street accessibility, or scenic view.",
+    "boundary_rules": "Use LOCATION#GENERAL (not AMBIENCE#GENERAL) for where the restaurant is situated, transit access, or external view."
+  },
+  {
+    "category": "SERVICE#GENERAL",
+    "definition": "Service quality in general, attitude/friendliness of staff, waiting times, reservations, or takeaway/delivery.",
+    "boundary_rules": "Use SERVICE#GENERAL for waiters, hosts, bartenders, speed of service, and attentiveness."
+  },
+  {
+    "category": "RESTAURANT#GENERAL",
+    "definition": "Overall/general opinions about the restaurant as a whole without targeting a specific sub-aspect.",
+    "boundary_rules": "Use RESTAURANT#GENERAL (not RESTAURANT#MISCELLANEOUS) for holistic praise/criticism ('great place', 'will return', 'disappointing spot')."
+  },
+  {
+    "category": "RESTAURANT#PRICES",
+    "definition": "General pricing level or overall value of a restaurant visit (the total bill).",
+    "boundary_rules": "Use RESTAURANT#PRICES (not FOOD#PRICES or DRINKS#PRICES) when price refers to the whole restaurant or overall bill without naming food/drinks."
+  },
+  {
+    "category": "RESTAURANT#MISCELLANEOUS",
+    "definition": "Miscellaneous opinions about the restaurant not covered by food, drinks, service, ambience, location, or prices (e.g., popularity, reputation, crowd type, specials, policies).",
+    "boundary_rules": "Use RESTAURANT#MISCELLANEOUS (not RESTAURANT#GENERAL or AMBIENCE#GENERAL) for specific non-ambience restaurant traits like reservations policy, clientele, or hype."
+  }
+]
