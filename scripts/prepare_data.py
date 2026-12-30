@@ -33,10 +33,18 @@ def main():
         parser.error("Choose either --download or a local directory.")
     manifest = json.loads((ROOT / "data_manifest.json").read_bytes())
 
+    # Resolve Windows paths before workers create files in shared directories.
+    data_root = DATA.resolve()
+    for name in manifest:
+        dest = DATA / name
+        if not dest.resolve().is_relative_to(data_root) or dest.suffix != ".tsv":
+            raise ValueError(name)
+    if args.source or args.download:
+        for parent in {(DATA / name).parent for name in manifest}:
+            parent.mkdir(parents=True, exist_ok=True)
+
     def prepare(name):
         dest = DATA / name
-        if not dest.resolve().is_relative_to(DATA.resolve()) or dest.suffix != ".tsv":
-            raise ValueError(name)
         if dest.exists():
             raw = dest.read_bytes()
         elif args.download:
@@ -48,7 +56,6 @@ def main():
         if hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() != manifest[name]:
             raise ValueError(f"Checksum mismatch for {name}. No overwrite performed.")
         if not dest.exists():
-            dest.parent.mkdir(parents=True, exist_ok=True)
             with dest.open("xb") as out:
                 out.write(raw)
 
