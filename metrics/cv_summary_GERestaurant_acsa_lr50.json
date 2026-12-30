@@ -1,0 +1,76 @@
+{
+  "folds": [
+    {
+      "split": 1,
+      "no_rag_micro_f1": 75.98,
+      "raft_micro_f1": 74.24,
+      "delta_micro_f1": -1.7400000000000082,
+      "no_rag_macro_f1": 76.25,
+      "raft_macro_f1": 75.24,
+      "delta_macro_f1": -1.0099999999999998,
+      "no_rag_time_s": 43.03,
+      "raft_time_s": 54.35
+    },
+    {
+      "split": 2,
+      "no_rag_micro_f1": 72.13000000000001,
+      "raft_micro_f1": 70.24000000000001,
+      "delta_micro_f1": -1.8900000000000028,
+      "no_rag_macro_f1": 67.66,
+      "raft_macro_f1": 68.62,
+      "delta_macro_f1": 0.9600000000000053,
+      "no_rag_time_s": 100.81,
+      "raft_time_s": 58.25
+    },
+    {
+      "split": 3,
+      "no_rag_micro_f1": 71.22,
+      "raft_micro_f1": 68.30000000000001,
+      "delta_micro_f1": -2.9200000000000004,
+      "no_rag_macro_f1": 70.96000000000001,
+      "raft_macro_f1": 67.06,
+      "delta_macro_f1": -3.9000000000000035,
+      "no_rag_time_s": 74.11,
+      "raft_time_s": 81.85
+    },
+    {
+      "split": 4,
+      "no_rag_micro_f1": 77.23,
+      "raft_micro_f1": 74.58,
+      "delta_micro_f1": -2.649999999999997,
+      "no_rag_macro_f1": 75.74,
+      "raft_macro_f1": 72.91,
+      "delta_macro_f1": -2.829999999999999,
+      "no_rag_time_s": 71.47,
+      "raft_time_s": 90.72
+    },
+    {
+      "split": 5,
+      "no_rag_micro_f1": 73.6,
+      "raft_micro_f1": 71.81,
+      "delta_micro_f1": -1.7900000000000027,
+      "no_rag_macro_f1": 69.43,
+      "raft_macro_f1": 68.55,
+      "delta_macro_f1": -0.880000000000003,
+      "no_rag_time_s": 83.75,
+      "raft_time_s": 61.27
+    }
+  ],
+  "aggregate": {
+    "n_folds": 5,
+    "no_rag_micro_mean": 74.03,
+    "no_rag_micro_std": 2.54,
+    "raft_micro_mean": 71.83,
+    "raft_micro_std": 2.66,
+    "delta_micro_mean": -2.2,
+    "no_rag_macro_mean": 72.01,
+    "no_rag_macro_std": 3.83,
+    "raft_macro_mean": 70.48,
+    "raft_macro_std": 3.44,
+    "delta_macro_mean": -1.53,
+    "wilcoxon_p_micro": 0.0625,
+    "wilcoxon_p_macro": 0.1875,
+    "paired_t_p_micro": 0.0008,
+    "paired_t_p_macro": 0.1432
+  }
+}

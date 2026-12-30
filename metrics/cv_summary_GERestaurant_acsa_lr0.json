@@ -1,0 +1,81 @@
+{
+  "folds": [
+    {
+      "seed": 42,
+      "split": 1,
+      "no_rag_micro_f1": 84.46000000000001,
+      "raft_micro_f1": 86.02,
+      "delta_micro_f1": 1.5599999999999947,
+      "no_rag_macro_f1": 81.8,
+      "raft_macro_f1": 83.58,
+      "delta_macro_f1": 1.7800000000000038,
+      "no_rag_time_s": 56.5,
+      "raft_time_s": 57.73
+    },
+    {
+      "seed": 42,
+      "split": 2,
+      "no_rag_micro_f1": 81.74,
+      "raft_micro_f1": 82.06,
+      "delta_micro_f1": 0.31999999999999806,
+      "no_rag_macro_f1": 79.23,
+      "raft_macro_f1": 78.19,
+      "delta_macro_f1": -1.0399999999999965,
+      "no_rag_time_s": 59.04,
+      "raft_time_s": 60.01
+    },
+    {
+      "seed": 42,
+      "split": 3,
+      "no_rag_micro_f1": 85.11999999999999,
+      "raft_micro_f1": 84.28999999999999,
+      "delta_micro_f1": -0.8299999999999974,
+      "no_rag_macro_f1": 83.54,
+      "raft_macro_f1": 82.33,
+      "delta_macro_f1": -1.21,
+      "no_rag_time_s": 94.3,
+      "raft_time_s": 64.09
+    },
+    {
+      "seed": 42,
+      "split": 4,
+      "no_rag_micro_f1": 86.86,
+      "raft_micro_f1": 86.97,
+      "delta_micro_f1": 0.10999999999999899,
+      "no_rag_macro_f1": 85.17,
+      "raft_macro_f1": 85.8,
+      "delta_macro_f1": 0.6299999999999972,
+      "no_rag_time_s": 54.24,
+      "raft_time_s": 61.68
+    },
+    {
+      "seed": 42,
+      "split": 5,
+      "no_rag_micro_f1": 85.52,
+      "raft_micro_f1": 84.65,
+      "delta_micro_f1": -0.869999999999993,
+      "no_rag_macro_f1": 82.69999999999999,
+      "raft_macro_f1": 82.0,
+      "delta_macro_f1": -0.7000000000000006,
+      "no_rag_time_s": 97.79,
+      "raft_time_s": 65.86
+    }
+  ],
+  "aggregate": {
+    "n_folds": 5,
+    "no_rag_micro_mean": 84.74,
+    "no_rag_micro_std": 1.89,
+    "raft_micro_mean": 84.8,
+    "raft_micro_std": 1.87,
+    "delta_micro_mean": 0.06,
+    "no_rag_macro_mean": 82.49,
+    "no_rag_macro_std": 2.2,
+    "raft_macro_mean": 82.38,
+    "raft_macro_std": 2.78,
+    "delta_macro_mean": -0.11,
+    "wilcoxon_p_micro": 1.0,
+    "wilcoxon_p_macro": 0.8125,
+    "paired_t_p_micro": 0.9028,
+    "paired_t_p_macro": 0.8594
+  }
+}

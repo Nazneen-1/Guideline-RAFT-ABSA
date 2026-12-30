@@ -1,0 +1,65 @@
+# Jupyter & Python caches
+.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model weights, checkpoints, and runtime caches (too large for GitHub)
+/models/
+/checkpoints/
+/unsloth_compiled_cache/
+/results/approach_b/retriever_*/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Baseline pretrained weights
+/baselines/tas_bert/uncased_L-12_H-768_A-12/*
+/baselines/tas_bert/gbert-base/*
+
+# Paper drafts & LaTeX build intermediates
+/paperWriting/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local inputs, generated outputs and private research files
+/data/
+/results/
+/baselines/
+/conference_paper_final/
+/ReviewOutput/
+/analysis/*
+!/analysis/*.py
+/*report.json
+/*.ipynb
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.cache/
+.pytest_cache/
+.vscode/
+.idea/
+wandb/
+runs/
+.DS_Store
+Thumbs.db
+
+!/Base_Reproduction.ipynb
+/outputs/
+/Unsloth*
+/trainer_output/

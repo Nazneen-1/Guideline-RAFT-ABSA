@@ -1,0 +1,6 @@
+-r requirements.txt
+unsloth==2026.9.7
+unsloth_zoo==2026.9.6
+ipykernel==7.3.0
+xformers==0.0.35
+triton-windows==3.8.0.post28 ; sys_platform == "win32"

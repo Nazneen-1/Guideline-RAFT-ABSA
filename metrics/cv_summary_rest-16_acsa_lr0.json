@@ -1,0 +1,76 @@
+{
+  "folds": [
+    {
+      "split": 1,
+      "no_rag_micro_f1": 82.01,
+      "raft_micro_f1": 83.03,
+      "delta_micro_f1": 1.0199999999999987,
+      "no_rag_macro_f1": 70.7,
+      "raft_macro_f1": 75.01,
+      "delta_macro_f1": 4.310000000000002,
+      "no_rag_time_s": 55.55,
+      "raft_time_s": 70.37
+    },
+    {
+      "split": 2,
+      "no_rag_micro_f1": 81.89,
+      "raft_micro_f1": 81.38,
+      "delta_micro_f1": -0.5099999999999993,
+      "no_rag_macro_f1": 73.83,
+      "raft_macro_f1": 73.27,
+      "delta_macro_f1": -0.5599999999999938,
+      "no_rag_time_s": 54.57,
+      "raft_time_s": 111.14
+    },
+    {
+      "split": 3,
+      "no_rag_micro_f1": 79.7,
+      "raft_micro_f1": 78.49000000000001,
+      "delta_micro_f1": -1.21,
+      "no_rag_macro_f1": 77.46,
+      "raft_macro_f1": 76.47,
+      "delta_macro_f1": -0.9899999999999909,
+      "no_rag_time_s": 76.19,
+      "raft_time_s": 69.03
+    },
+    {
+      "split": 4,
+      "no_rag_micro_f1": 85.04,
+      "raft_micro_f1": 82.11,
+      "delta_micro_f1": -2.9299999999999993,
+      "no_rag_macro_f1": 81.67,
+      "raft_macro_f1": 79.39,
+      "delta_macro_f1": -2.279999999999993,
+      "no_rag_time_s": 57.05,
+      "raft_time_s": 75.47
+    },
+    {
+      "split": 5,
+      "no_rag_micro_f1": 82.16,
+      "raft_micro_f1": 79.75999999999999,
+      "delta_micro_f1": -2.400000000000002,
+      "no_rag_macro_f1": 70.61,
+      "raft_macro_f1": 66.88,
+      "delta_macro_f1": -3.73,
+      "no_rag_time_s": 87.47,
+      "raft_time_s": 77.85
+    }
+  ],
+  "aggregate": {
+    "n_folds": 5,
+    "no_rag_micro_mean": 82.16,
+    "no_rag_micro_std": 1.9,
+    "raft_micro_mean": 80.95,
+    "raft_micro_std": 1.83,
+    "delta_micro_mean": -1.21,
+    "no_rag_macro_mean": 74.85,
+    "no_rag_macro_std": 4.73,
+    "raft_macro_mean": 74.2,
+    "raft_macro_std": 4.67,
+    "delta_macro_mean": -0.65,
+    "wilcoxon_p_micro": 0.1875,
+    "wilcoxon_p_macro": 0.625,
+    "paired_t_p_micro": 0.1606,
+    "paired_t_p_macro": 0.6571
+  }
+}

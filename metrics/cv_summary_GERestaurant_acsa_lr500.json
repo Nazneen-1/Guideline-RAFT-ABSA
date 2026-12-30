@@ -1,0 +1,81 @@
+{
+  "folds": [
+    {
+      "seed": 42,
+      "split": 1,
+      "no_rag_micro_f1": 81.56,
+      "raft_micro_f1": 80.0,
+      "delta_micro_f1": -1.5599999999999947,
+      "no_rag_macro_f1": 78.52,
+      "raft_macro_f1": 79.67,
+      "delta_macro_f1": 1.1499999999999955,
+      "no_rag_time_s": 64.29,
+      "raft_time_s": 69.15
+    },
+    {
+      "seed": 42,
+      "split": 2,
+      "no_rag_micro_f1": 79.4,
+      "raft_micro_f1": 80.27,
+      "delta_micro_f1": 0.869999999999993,
+      "no_rag_macro_f1": 74.33,
+      "raft_macro_f1": 75.26,
+      "delta_macro_f1": 0.9300000000000086,
+      "no_rag_time_s": 57.77,
+      "raft_time_s": 114.4
+    },
+    {
+      "seed": 42,
+      "split": 3,
+      "no_rag_micro_f1": 80.9,
+      "raft_micro_f1": 80.19,
+      "delta_micro_f1": -0.7100000000000106,
+      "no_rag_macro_f1": 80.75,
+      "raft_macro_f1": 79.77,
+      "delta_macro_f1": -0.9800000000000031,
+      "no_rag_time_s": 107.59,
+      "raft_time_s": 115.31
+    },
+    {
+      "seed": 42,
+      "split": 4,
+      "no_rag_micro_f1": 85.86,
+      "raft_micro_f1": 81.58,
+      "delta_micro_f1": -4.2800000000000065,
+      "no_rag_macro_f1": 84.57000000000001,
+      "raft_macro_f1": 80.34,
+      "delta_macro_f1": -4.23,
+      "no_rag_time_s": 94.27,
+      "raft_time_s": 103.88
+    },
+    {
+      "seed": 42,
+      "split": 5,
+      "no_rag_micro_f1": 84.54,
+      "raft_micro_f1": 83.04,
+      "delta_micro_f1": -1.5000000000000013,
+      "no_rag_macro_f1": 81.19,
+      "raft_macro_f1": 77.96,
+      "delta_macro_f1": -3.2299999999999995,
+      "no_rag_time_s": 48.76,
+      "raft_time_s": 94.74
+    }
+  ],
+  "aggregate": {
+    "n_folds": 5,
+    "no_rag_micro_mean": 82.45,
+    "no_rag_micro_std": 2.67,
+    "raft_micro_mean": 81.02,
+    "raft_micro_std": 1.29,
+    "delta_micro_mean": -1.44,
+    "no_rag_macro_mean": 79.87,
+    "no_rag_macro_std": 3.78,
+    "raft_macro_mean": 78.6,
+    "raft_macro_std": 2.07,
+    "delta_macro_mean": -1.27,
+    "wilcoxon_p_micro": 0.1875,
+    "wilcoxon_p_macro": 0.4375,
+    "paired_t_p_micro": 0.1607,
+    "paired_t_p_macro": 0.3047
+  }
+}
