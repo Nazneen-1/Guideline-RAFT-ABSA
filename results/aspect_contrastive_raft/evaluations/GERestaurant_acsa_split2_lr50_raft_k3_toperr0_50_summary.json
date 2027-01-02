@@ -1,16 +1,16 @@
 {
-  "dataset": "GERestaurant",
-  "empty_predictions": 0,
-  "eval_samples": 359,
-  "inference_seconds": 58.11,
-  "low_resource_setting": 50,
-  "macro_f1": 0.6862,
-  "micro_f1": 0.7024,
-  "original_split": false,
-  "retrieval_seconds": 0.14,
-  "split": 2,
   "tag": "raft_k3_toperr0_50",
+  "dataset": "GERestaurant",
   "task": "acsa",
+  "split": 2,
+  "low_resource_setting": 50,
+  "original_split": false,
+  "eval_samples": 359,
+  "retrieval_seconds": 0.14,
+  "inference_seconds": 58.11,
   "total_seconds": 58.25,
-  "unparsed_predictions": 2
+  "unparsed_predictions": 2,
+  "empty_predictions": 0,
+  "micro_f1": 0.7024,
+  "macro_f1": 0.6862
 }

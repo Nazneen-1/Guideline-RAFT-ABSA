@@ -1,0 +1,16 @@
+{
+  "tag": "no_rag_50_s202",
+  "dataset": "GERestaurant",
+  "task": "acsa",
+  "split": 3,
+  "low_resource_setting": 50,
+  "original_split": false,
+  "eval_samples": 359,
+  "retrieval_seconds": 0.0,
+  "inference_seconds": 105.29,
+  "total_seconds": 105.29,
+  "unparsed_predictions": 9,
+  "empty_predictions": 0,
+  "micro_f1": 0.7417,
+  "macro_f1": 0.7303
+}

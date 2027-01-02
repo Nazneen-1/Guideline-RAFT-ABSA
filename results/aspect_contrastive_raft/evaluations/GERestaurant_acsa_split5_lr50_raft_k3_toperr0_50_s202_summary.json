@@ -1,0 +1,16 @@
+{
+  "tag": "raft_k3_toperr0_50_s202",
+  "dataset": "GERestaurant",
+  "task": "acsa",
+  "split": 5,
+  "low_resource_setting": 50,
+  "original_split": false,
+  "eval_samples": 359,
+  "retrieval_seconds": 0.13,
+  "inference_seconds": 58.41,
+  "total_seconds": 58.54,
+  "unparsed_predictions": 2,
+  "empty_predictions": 1,
+  "micro_f1": 0.7099,
+  "macro_f1": 0.676
+}
