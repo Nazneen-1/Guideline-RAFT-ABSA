@@ -1,13 +1,12 @@
 """Check all paired English 40-row runs and summarize repeated folds."""
 import csv
-import io
 import json
 from itertools import product
 from pathlib import Path
 from statistics import mean
 
-root = Path(__file__).resolve().parents[1] / "metrics"
-ref = json.loads((root / "reference.json").read_bytes())
+published = Path(__file__).resolve().parents[1] / "results/aspect_contrastive_raft"
+root = published / "cross_validation"
 rows = json.loads((root / "cv_summary_rest-16_acsa_lr50_s3.json").read_bytes())["folds"]
 seeds = (42, 100, 202)
 folds = range(1, 6)
@@ -20,13 +19,14 @@ with (root / "cv_folds_rest-16_acsa_lr50_s3.csv").open(newline="") as f:
 
 for (seed, fold), row in pairs.items():
     suffix = "" if seed == 42 else f"_s{seed}"
-    bench = ref[f"retriever_benchmark_rest-16_split{fold}_lr50{suffix}.json"]
+    bench = json.loads((published / "retriever_benchmarks" / f"retriever_benchmark_rest-16_split{fold}_lr50{suffix}.json").read_bytes())
     if not 0 <= bench["aspect_contrastive_ft"]["Recall@3"] <= 1:
         raise ValueError((seed, fold, "invalid recall"))
     for method, tag in [("no_rag", "no_rag_50"), ("raft", "raft_k3_toperr0_50")]:
-        prefix = f"evals/rest-16_acsa_split{fold}_lr50_{tag}{suffix}"
-        summary = ref[prefix + "_summary.json"]
-        table = {r[""]: r for r in csv.DictReader(io.StringIO(ref[prefix + "_metrics.csv"]))}
+        prefix = f"rest-16_acsa_split{fold}_lr50_{tag}{suffix}"
+        summary = json.loads((published / "evaluations" / (prefix + "_summary.json")).read_bytes())
+        with (published / "evaluations" / (prefix + "_metrics.csv")).open(encoding="utf8", newline="") as handle:
+            table = {r[""]: r for r in csv.DictReader(handle)}
         if (summary["split"], summary["tag"], summary["eval_samples"]) != (
                 fold, tag + suffix, 284 if fold < 3 else 285):
             raise ValueError(prefix)

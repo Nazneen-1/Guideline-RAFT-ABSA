@@ -19,7 +19,7 @@ the expected output is
 - On Rest-16 with 40 training sentences per fold, retrieval improved mean micro-F1 from **66.63 to 68.48** and macro-F1 from **49.59 to 54.84** across three seeds and five folds.
 - The gains varied by dataset and training size. With 40 sentences per fold on GERestaurant, micro-F1 fell by 2.20 points in the single-seed comparison.
 
-See the [paired scores](metrics/cv_folds_rest-16_acsa_lr50_s3.csv) and [all saved results](results/). The three seeds reuse the same five test folds, so the pooled statistical tests are exploratory.
+See the [paired scores](results/aspect_contrastive_raft/cross_validation/cv_folds_rest-16_acsa_lr50_s3.csv) and [all saved results](results/). The three seeds reuse the same five test folds, so the pooled statistical tests are exploratory.
 
 ## Method
 
@@ -38,7 +38,7 @@ Run `python scripts/prepare_data.py --download` to fetch and verify the 76 proce
 - [src/utils/](src/utils/) — prompt templates, preprocessing and evaluation.
 - [scripts/](scripts/) — data preparation, retrieval, training and evaluation.
 - [analysis/](analysis/) — scripts for checking saved runs and predictions.
-- [metrics/](metrics/) — cross-validation scores by fold and aggregate statistics.
+- [Cross-validation](results/aspect_contrastive_raft/cross_validation/) — cross-validation scores by fold and aggregate statistics.
 - [results/](results/) — guideline banks, individual evaluations and retriever benchmarks.
 
 ## Running the Code
@@ -67,8 +67,8 @@ Use a Python 3.10 virtual environment with CUDA-enabled PyTorch. Follow the [set
 ```sh
 python -m pip install -r requirements.txt
 python scripts/prepare_data.py --download
-python scripts/build_approach_b_memory.py --dataset rest-16 --task acsa --lang en --guidelines_only
-python scripts/run_approach_b_cv.py --dataset rest-16 --task acsa --lang en --low_resource_setting 50 --splits 1
+python scripts/build_guideline_memory.py --dataset rest-16 --task acsa --lang en --guidelines_only
+python scripts/run_raft_cv.py --dataset rest-16 --task acsa --lang en --low_resource_setting 50 --splits 1
 ```
 
 The last command trains and evaluates both models on the first fold. Replace `--splits 1` with `--seeds 42 100 202` to run all five folds with three seeds. The `50` setting uses 40 training sentences per CV fold and 50 for the official test run.
@@ -79,7 +79,7 @@ See [REPRODUCING.md](REPRODUCING.md) for the baseline notebook, official test ru
 
 ## Attribution and license
 
-Modified on 2026-12-30 for this independent distribution. Based on [Fehle et al.’s implementation](https://github.com/JakobFehle/Fine-Tuning-LLMs-for-ABSA/tree/ccb7736e971c5999a09489de79cdbe1d1b265068). The original authors retain rights to their work. This distribution retains upstream utilities and prompt templates, changes ACD bracket validation in evaluation.py and removes the end-of-sequence token from test prompts in preprocessing.py. It adds guideline retrieval, adapter training and evaluation, paired fold comparisons and error analysis. The upstream baseline suites and experiment archives are omitted.
+Modified on 2026-12-30 for this independent distribution. Based on [Fehle et al.’s implementation](https://github.com/JakobFehle/Fine-Tuning-LLMs-for-ABSA/tree/ccb7736e971c5999a09489de79cdbe1d1b265068). The original authors retain rights to their work. This distribution retains upstream utilities and prompt templates, changes ACD bracket validation in evaluation.py and removes the end-of-sequence token from test prompts in preprocessing.py. It adds guideline retrieval, adapter training and evaluation, paired fold comparisons and error analysis. The upstream baseline suites are omitted. On 2027-01-02 this distribution reorganized the RAFT scripts and published results, updated verification and separated new runs from archived scores.
 
 Distributed under the [GNU General Public License version 3](LICENSE), without warranty. No datasets or model weights are bundled.
 

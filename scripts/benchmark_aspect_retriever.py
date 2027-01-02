@@ -1,4 +1,4 @@
-"""Step 2 of Approach B: Benchmark & train the Aspect-Aware Guideline Retriever.
+"""Step 2 of Aspect-Contrastive RAFT: Benchmark & train the Aspect-Aware Guideline Retriever.
 
 Compares Recall@k (k=1,3,5) of matching ground-truth aspect categories between:
 1. TF-IDF lexical baseline
@@ -26,7 +26,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 
-from approach_b_utils import load_approach_b_dataset
+from aspect_contrastive_utils import load_raft_dataset
 
 
 def get_gold_categories(row, task="acsa"):
@@ -149,7 +149,7 @@ def build_contrastive_pairs(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Benchmark and train Approach B retriever.")
+    parser = argparse.ArgumentParser(description="Benchmark and train Aspect-Contrastive RAFT retriever.")
     parser.add_argument("--dataset", type=str, default="rest-16", choices=["rest-16", "GERestaurant"])
     parser.add_argument("--task", type=str, default="acsa")
     parser.add_argument("--split", type=int, default=1)
@@ -161,16 +161,19 @@ def main():
     parser.add_argument("--batch_size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--class_balanced", action="store_true", help="Enable class-balanced oversampling (opt-in ablation).")
-    parser.add_argument("--out_dir", type=str, default=os.path.join(REPO_ROOT, "results", "approach_b"))
+    parser.add_argument("--out_dir", type=str, default=os.path.join(REPO_ROOT, "outputs", "aspect_contrastive_raft"))
     args = parser.parse_args()
+    os.makedirs(args.out_dir, exist_ok=True)
     torch.manual_seed(args.seed)
     random.seed(args.seed)
     np.random.seed(args.seed)
 
     guideline_path = os.path.join(args.out_dir, f"guideline_memory_{args.dataset}_{args.task}.json")
+    if not os.path.isfile(guideline_path):
+        guideline_path = os.path.join(REPO_ROOT, "results", "aspect_contrastive_raft", "guidelines", os.path.basename(guideline_path))
     if not os.path.exists(guideline_path):
         raise FileNotFoundError(
-            f"Missing {guideline_path}. Run scripts/build_approach_b_memory.py first."
+            f"Missing {guideline_path}. Run scripts/build_guideline_memory.py first."
         )
     with open(guideline_path, "r", encoding="utf-8") as f:
         guidelines = json.load(f)
@@ -178,7 +181,7 @@ def main():
     guideline_cats = [g["category"] for g in guidelines]
     guideline_texts = [f"{g['category']}: {g['definition']} {g['boundary_rules']}" for g in guidelines]
 
-    df_train, df_eval, _ = load_approach_b_dataset(
+    df_train, df_eval, _ = load_raft_dataset(
         os.path.join(REPO_ROOT, "data"),
         args.dataset,
         args.low_resource_setting,

@@ -1,7 +1,7 @@
-"""Step 3 of Approach B: Train QLoRA model with Retrieval-Augmented Instruction Tuning (RAFT).
+"""Step 3 of Aspect-Contrastive RAFT: Train QLoRA model with Retrieval-Augmented Instruction Tuning (RAFT).
 
 Uses the exact base hyperparameters from Fehle et al. (2026) Table A.10 / Appendix A.4,
-plus Approach B's ### Retrieved References: block and retrieval dropout.
+plus Aspect-Contrastive RAFT's ### Retrieved References: block and retrieval dropout.
 """
 
 import argparse
@@ -22,17 +22,17 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 
-from approach_b_utils import (
-    ApproachBRetriever,
+from aspect_contrastive_utils import (
+    AspectRetriever,
     apply_retrieval_dropout,
     build_base_prompts,
     inject_retrieved_references,
-    load_approach_b_dataset,
+    load_raft_dataset,
 )
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train Approach B RAFT model.")
+    parser = argparse.ArgumentParser(description="Train Aspect-Contrastive RAFT model.")
     parser.add_argument("--dataset", type=str, default="rest-16", choices=["rest-16", "GERestaurant"])
     parser.add_argument("--task", type=str, default="acsa", choices=["acsa", "tasd"])
     parser.add_argument("--lang", type=str, default="en")
@@ -41,7 +41,7 @@ def main():
     parser.add_argument("--original_split", action="store_true")
     parser.add_argument("--base_model", type=str, default="unsloth/llama-3-8b-bnb-4bit")
     parser.add_argument("--top_k", type=int, default=3)
-    parser.add_argument("--top_err", type=int, default=2)
+    parser.add_argument("--top_err", type=int, default=0)
     parser.add_argument("--retrieval_dropout", type=float, default=0.2)
     parser.add_argument("--no_rag", action="store_true", help="Train No-RAG Basic baseline on the same split.")
     parser.add_argument("--learning_rate", type=float, default=3e-5)
@@ -58,7 +58,7 @@ def main():
     set_seed(args.seed)
     rng = random.Random(args.seed)
 
-    df_train, df_eval, _ = load_approach_b_dataset(
+    df_train, df_eval, _ = load_raft_dataset(
         os.path.join(REPO_ROOT, "data"),
         args.dataset,
         args.low_resource_setting,
@@ -73,7 +73,7 @@ def main():
         retrieved_blocks = [None] * len(train_texts)
         mode_tag = "no_rag"
     else:
-        ab_dir = os.path.join(REPO_ROOT, "results", "approach_b")
+        ab_dir = os.path.join(REPO_ROOT, "outputs", "aspect_contrastive_raft")
         split_ret_tag = "orig" if args.original_split else f"split{args.split}"
         seed_suffix = "" if args.seed == 42 else f"_s{args.seed}"
         retriever_dir = os.path.join(
@@ -82,9 +82,13 @@ def main():
         if not os.path.exists(retriever_dir):
             raise FileNotFoundError(f"Train the matching retriever first: {retriever_dir}")
         guideline_path = os.path.join(ab_dir, f"guideline_memory_{args.dataset}_{args.task}.json")
+        if not os.path.isfile(guideline_path):
+            guideline_path = os.path.join(REPO_ROOT, "results", "aspect_contrastive_raft", "guidelines", os.path.basename(guideline_path))
         error_mem_path = os.path.join(ab_dir, f"error_memory_{args.dataset}_{args.task}_split0_lr0.jsonl")
 
-        retriever = ApproachBRetriever(retriever_dir, guideline_path, error_mem_path)
+        if args.top_err and not os.path.isfile(error_mem_path):
+            raise FileNotFoundError("Build the validation error memory first or use --top_err 0 for guidelines only.")
+        retriever = AspectRetriever(retriever_dir, guideline_path, error_mem_path if args.top_err else None)
         t_ret = time.time()
         retrieved_blocks = retriever.retrieve_batch(train_texts, top_k=args.top_k, top_err=args.top_err)
         retrieved_blocks = apply_retrieval_dropout(retrieved_blocks, args.retrieval_dropout, rng)
@@ -140,7 +144,7 @@ def main():
         split_tag = f"split{args.split}_lr{args.low_resource_setting}"
     seed_suffix = "" if args.seed == 42 else f"_s{args.seed}"
     out_dir = os.path.join(
-        REPO_ROOT, "models", "approach_b", f"{args.dataset}_{args.task}_{split_tag}_{mode_tag}{seed_suffix}"
+        REPO_ROOT, "models", "aspect_contrastive_raft", f"{args.dataset}_{args.task}_{split_tag}_{mode_tag}{seed_suffix}"
     )
     os.makedirs(out_dir, exist_ok=True)
 

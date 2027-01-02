@@ -1,4 +1,4 @@
-"""Shared retrieval, prompt-formatting, and output-parsing utilities for Approach B RAFT."""
+"""Shared retrieval, prompt-formatting, and output-parsing utilities for Aspect-Contrastive RAFT."""
 
 import json
 import os
@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 from utils.preprocessing import createPrompts, loadDataset
 
 
-def load_approach_b_dataset(
+def load_raft_dataset(
     data_path: str,
     dataset: str,
     low_resource_setting: int,
@@ -51,7 +51,7 @@ def load_approach_b_dataset(
     )
 
 
-class ApproachBRetriever:
+class AspectRetriever:
     def __init__(
         self,
         retriever_dir: str,

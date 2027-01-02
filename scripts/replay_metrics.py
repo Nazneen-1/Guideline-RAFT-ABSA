@@ -2,36 +2,38 @@
 import contextlib
 import csv
 import io
+import hashlib
+import shutil
 import json
 from pathlib import Path
 import sys
 import tempfile
 
-import run_approach_b_cv as cv
+import run_raft_cv as cv
 
-metrics = Path(__file__).resolve().parents[1] / "metrics"
-with tempfile.TemporaryDirectory(dir=metrics.parent) as tmp:
+root = Path(__file__).resolve().parents[1]
+published = root / "results/aspect_contrastive_raft"
+metrics = published / "cross_validation"
+checksums = json.loads((published / "checksums.json").read_bytes())
+files = {p.relative_to(published).as_posix(): p for p in published.glob("*/*")
+         if p.suffix in (".csv", ".json")}
+if files.keys() != checksums.keys():
+    raise ValueError(f"Unexpected or missing files: {files.keys() ^ checksums.keys()}")
+for name, path in files.items():
+    if hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != checksums[name]:
+        raise ValueError(f"Changed published result: {name}")
+print(f"Verified {len(files)} published files")
+with tempfile.TemporaryDirectory(dir=root) as tmp:
     cv.REPO_ROOT = tmp
-    out = Path(tmp) / "results/approach_b"
-    for name, value in json.loads((metrics / "reference.json").read_text()).items():
-        source = (metrics.parent / "results/reference" / name).resolve()
-        if not source.is_relative_to((metrics.parent / "results/reference").resolve()):
-            raise ValueError(name)
-        actual = source.read_text(encoding="utf8") if source.suffix == ".csv" else json.loads(source.read_bytes())
-        if actual != value:
-            raise ValueError(f"Published file differs from metrics/reference.json: {name}")
-        dest = (out / name).resolve()
-        if not dest.is_relative_to(out.resolve()):
-            raise ValueError(name)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(value if isinstance(value, str) else json.dumps(value), encoding="utf8")
+    out = Path(tmp) / "outputs/aspect_contrastive_raft"
+    shutil.copytree(published / "evaluations", out / "evals")
     for path in sorted(metrics.glob("cv_summary_*.json")):
         _, _, dataset, task, regime, *extra = path.stem.split("_")
         args = ["--aggregate_only", "--dataset", dataset, "--task", task,
                 "--low_resource_setting", regime[2:]]
         if extra:
             args += ["--seeds", *{"s2": ["42", "100"], "s3": ["42", "100", "202"]}[extra[0]]]
-        sys.argv = ["run_approach_b_cv.py", *args]
+        sys.argv = ["run_raft_cv.py", *args]
         with contextlib.redirect_stdout(io.StringIO()):
             cv.main()
         saved = json.loads(path.read_bytes())

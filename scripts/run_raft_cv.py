@@ -1,6 +1,6 @@
-"""5-Fold Cross-Validation & Statistical Significance Runner for Approach B.
+"""5-Fold Cross-Validation & Statistical Significance Runner for Aspect-Contrastive RAFT.
 
-Runs split_1..split_5 for No-RAG vs. Approach B RAFT (Guidelines-Only, k=3, drop=0.2),
+Runs split_1..split_5 for No-RAG vs. Aspect-Contrastive RAFT (Guidelines-Only, k=3, drop=0.2),
 skipping already-completed folds unless --force is set, and computes mean +/- std
 plus paired Wilcoxon signed-rank and paired t-test p-values.
 """
@@ -37,8 +37,8 @@ def run_cmd(cmd):
 def load_summary(dataset, task, split, lr_setting, tag):
     path = os.path.join(
         REPO_ROOT,
-        "results",
-        "approach_b",
+        "outputs",
+        "aspect_contrastive_raft",
         "evals",
         f"{dataset}_{task}_split{split}_lr{lr_setting}_{tag}_summary.json",
     )
@@ -49,7 +49,7 @@ def load_summary(dataset, task, split, lr_setting, tag):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run 5-fold CV for Approach B.")
+    parser = argparse.ArgumentParser(description="Run 5-fold CV for Aspect-Contrastive RAFT.")
     parser.add_argument("--dataset", type=str, default="rest-16", choices=["rest-16", "GERestaurant"])
     parser.add_argument("--task", type=str, default="acsa", choices=["acsa", "tasd"])
     parser.add_argument("--lang", type=str, default="en")
@@ -93,11 +93,11 @@ def main():
                 # 1. No-RAG
                 if args.force or load_summary(args.dataset, args.task, sp, args.low_resource_setting, no_rag_tag) is None:
                     adapter_no_rag = os.path.join(
-                        REPO_ROOT, "models", "approach_b", f"{args.dataset}_{args.task}_split{sp}_lr{lr_str}_no_rag{seed_suffix}"
+                        REPO_ROOT, "models", "aspect_contrastive_raft", f"{args.dataset}_{args.task}_split{sp}_lr{lr_str}_no_rag{seed_suffix}"
                     )
                     if args.force or not os.path.exists(os.path.join(adapter_no_rag, "adapter_config.json")):
                         run_cmd([
-                            PY, "scripts/train_approach_b_raft.py",
+                            PY, "scripts/train_raft.py",
                             "--dataset", args.dataset, "--task", args.task, "--lang", args.lang,
                             "--split", str(sp), "--low_resource_setting", lr_str,
                             "--no_rag", "--seed", str(seed),
@@ -105,7 +105,7 @@ def main():
                             "--lora_alpha", str(hp["alpha"]), "--epochs", str(hp["epochs"]),
                         ])
                     run_cmd([
-                        PY, "scripts/eval_approach_b_raft.py",
+                        PY, "scripts/eval_raft.py",
                         "--dataset", args.dataset, "--task", args.task, "--lang", args.lang,
                         "--split", str(sp), "--low_resource_setting", lr_str,
                         "--no_rag", "--seed", str(seed), "--adapter_dir", adapter_no_rag, "--tag", no_rag_tag,
@@ -113,14 +113,14 @@ def main():
                 else:
                     print(f"[SKIP] Found existing No-RAG summary for split {sp} (seed {seed})")
 
-                # 2. Retriever + Approach B RAFT
+                # 2. Retriever + Aspect-Contrastive RAFT
                 if args.force or load_summary(args.dataset, args.task, sp, args.low_resource_setting, raft_tag) is None:
                     ret_dir = os.path.join(
-                        REPO_ROOT, "results", "approach_b", f"retriever_{args.dataset}_split{sp}_lr{lr_str}{seed_suffix}"
+                        REPO_ROOT, "outputs", "aspect_contrastive_raft", f"retriever_{args.dataset}_split{sp}_lr{lr_str}{seed_suffix}"
                     )
                     if args.force or not os.path.exists(ret_dir):
                         run_cmd([
-                            PY, "scripts/benchmark_approach_b_retriever.py",
+                            PY, "scripts/benchmark_aspect_retriever.py",
                             "--dataset", args.dataset, "--task", args.task,
                             "--split", str(sp), "--low_resource_setting", lr_str,
                             "--model_name", args.retriever_model,
@@ -129,12 +129,12 @@ def main():
                     adapter_raft = os.path.join(
                         REPO_ROOT,
                         "models",
-                        "approach_b",
+                        "aspect_contrastive_raft",
                         f"{args.dataset}_{args.task}_split{sp}_lr{lr_str}_raft_k{args.top_k}_drop{args.retrieval_dropout}{seed_suffix}",
                     )
                     if args.force or not os.path.exists(os.path.join(adapter_raft, "adapter_config.json")):
                         run_cmd([
-                            PY, "scripts/train_approach_b_raft.py",
+                            PY, "scripts/train_raft.py",
                             "--dataset", args.dataset, "--task", args.task, "--lang", args.lang,
                             "--split", str(sp), "--low_resource_setting", lr_str,
                             "--top_k", str(args.top_k), "--top_err", "0",
@@ -144,7 +144,7 @@ def main():
                             "--lora_alpha", str(hp["alpha"]), "--epochs", str(hp["epochs"]),
                         ])
                     run_cmd([
-                        PY, "scripts/eval_approach_b_raft.py",
+                        PY, "scripts/eval_raft.py",
                         "--dataset", args.dataset, "--task", args.task, "--lang", args.lang,
                         "--split", str(sp), "--low_resource_setting", lr_str,
                         "--seed", str(seed), "--adapter_dir", adapter_raft,
@@ -215,7 +215,7 @@ def main():
 
     print("\nAggregate Stats:", json.dumps(stats, indent=2))
 
-    out_dir = os.path.join(REPO_ROOT, "results", "approach_b")
+    out_dir = os.path.join(REPO_ROOT, "outputs", "aspect_contrastive_raft")
     ms_tag = f"_s{len(args.seeds)}" if len(args.seeds) > 1 else ""
     df.to_csv(os.path.join(out_dir, f"cv_folds_{args.dataset}_{args.task}_lr{lr_str}{ms_tag}.csv"), index=False)
     with open(os.path.join(out_dir, f"cv_summary_{args.dataset}_{args.task}_lr{lr_str}{ms_tag}.json"), "w") as f:

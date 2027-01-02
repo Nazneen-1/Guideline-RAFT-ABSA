@@ -13,7 +13,6 @@ env/
 /models/
 /checkpoints/
 /unsloth_compiled_cache/
-/results/approach_b/retriever_*/
 *.safetensors
 *.bin
 *.pt
@@ -37,8 +36,6 @@ env/
 
 # Local inputs, generated outputs and private research files
 /data/**/*.tsv
-/results/approach_b/*
-!/results/approach_b/guideline_memory_*_acsa.json
 /baselines/
 /conference_paper_final/
 /ReviewOutput/
@@ -64,3 +61,6 @@ Thumbs.db
 /outputs/
 /Unsloth*
 /trainer_output/
+/results/**/*.jsonl
+/results/**/retriever_*/
+!/results/aspect_contrastive_raft/retriever_benchmarks/

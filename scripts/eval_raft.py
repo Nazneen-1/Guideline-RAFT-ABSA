@@ -1,4 +1,4 @@
-"""Step 4 of Approach B: Evaluate No-RAG, Inference-Only RAG, or RAFT adapter.
+"""Step 4 of Aspect-Contrastive RAFT: Evaluate No-RAG, Inference-Only RAG, or RAFT adapter.
 
 Uses Windows-native transformers + peft with proper EOS stopping and first-']' parsing.
 Reports Micro-F1, Macro-F1, per-category F1, unparsed/empty counts, and latency.
@@ -20,18 +20,18 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 
-from approach_b_utils import (
-    ApproachBRetriever,
+from aspect_contrastive_utils import (
+    AspectRetriever,
     build_base_prompts,
     clean_first_list_boundary,
     inject_retrieved_references,
-    load_approach_b_dataset,
+    load_raft_dataset,
 )
 from utils.evaluation import convertLabels, createResults, extractAspects
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluate Approach B RAFT / baseline models.")
+    parser = argparse.ArgumentParser(description="Evaluate Aspect-Contrastive RAFT / baseline models.")
     parser.add_argument("--dataset", type=str, default="rest-16", choices=["rest-16", "GERestaurant"])
     parser.add_argument("--task", type=str, default="acsa", choices=["acsa", "tasd"])
     parser.add_argument("--lang", type=str, default="en")
@@ -42,7 +42,7 @@ def main():
     parser.add_argument("--base_model", type=str, default="unsloth/llama-3-8b-bnb-4bit")
     parser.add_argument("--no_rag", action="store_true", help="Evaluate without ### Retrieved References: block.")
     parser.add_argument("--top_k", type=int, default=3)
-    parser.add_argument("--top_err", type=int, default=2)
+    parser.add_argument("--top_err", type=int, default=0)
     parser.add_argument("--batch_size", type=int, default=16)
     parser.add_argument("--max_new_tokens", type=int, default=96)
     parser.add_argument("--seed", type=int, default=42)
@@ -51,7 +51,7 @@ def main():
 
     set_seed(args.seed)
 
-    df_train, df_eval, label_space = load_approach_b_dataset(
+    df_train, df_eval, label_space = load_raft_dataset(
         os.path.join(REPO_ROOT, "data"),
         args.dataset,
         args.low_resource_setting,
@@ -69,7 +69,7 @@ def main():
     if args.no_rag:
         retrieved_blocks = [None] * len(eval_texts)
     else:
-        ab_dir = os.path.join(REPO_ROOT, "results", "approach_b")
+        ab_dir = os.path.join(REPO_ROOT, "outputs", "aspect_contrastive_raft")
         split_ret_tag = "orig" if args.original_split else f"split{args.split}"
         seed_suffix = "" if args.seed == 42 else f"_s{args.seed}"
         retriever_dir = os.path.join(
@@ -78,9 +78,13 @@ def main():
         if not os.path.exists(retriever_dir):
             raise FileNotFoundError(f"Train the matching retriever first: {retriever_dir}")
         guideline_path = os.path.join(ab_dir, f"guideline_memory_{args.dataset}_{args.task}.json")
+        if not os.path.isfile(guideline_path):
+            guideline_path = os.path.join(REPO_ROOT, "results", "aspect_contrastive_raft", "guidelines", os.path.basename(guideline_path))
         error_mem_path = os.path.join(ab_dir, f"error_memory_{args.dataset}_{args.task}_split0_lr0.jsonl")
 
-        retriever = ApproachBRetriever(retriever_dir, guideline_path, error_mem_path)
+        if args.top_err and not os.path.isfile(error_mem_path):
+            raise FileNotFoundError("Build the validation error memory first or use --top_err 0 for guidelines only.")
+        retriever = AspectRetriever(retriever_dir, guideline_path, error_mem_path if args.top_err else None)
         t_ret = time.time()
         retrieved_blocks = retriever.retrieve_batch(eval_texts, top_k=args.top_k, top_err=args.top_err)
         retrieval_sec = round(time.time() - t_ret, 2)
@@ -145,7 +149,7 @@ def main():
     df_metrics = pd.DataFrame.from_dict(active).transpose()
 
     print("\n" + "=" * 72)
-    print(f"APPROACH B EVAL RESULTS [{args.tag}]")
+    print(f"ASPECT-CONTRASTIVE RAFT EVAL RESULTS [{args.tag}]")
     print("=" * 72)
     print(df_metrics)
     print("=" * 72)
@@ -169,7 +173,7 @@ def main():
     }
     print("Summary:", summary)
 
-    out_dir = os.path.join(REPO_ROOT, "results", "approach_b", "evals")
+    out_dir = os.path.join(REPO_ROOT, "outputs", "aspect_contrastive_raft", "evals")
     os.makedirs(out_dir, exist_ok=True)
     split_tag = "orig" if args.original_split else f"split{args.split}_lr{args.low_resource_setting}"
     df_metrics.to_csv(os.path.join(out_dir, f"{args.dataset}_{args.task}_{split_tag}_{args.tag}_metrics.csv"))

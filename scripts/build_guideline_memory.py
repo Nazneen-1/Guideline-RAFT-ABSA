@@ -1,4 +1,4 @@
-"""Build the Approach B two-part knowledge memory:
+"""Build the Aspect-Contrastive RAFT two-part knowledge memory:
 1. Atomic aspect-category guideline & boundary-disambiguation rules.
 2. Validation-split error-correction memory from the base LLaMA-FT-ABSA model.
 
@@ -214,7 +214,7 @@ def classify_error_row(gold_pairs, pred_pairs):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build Approach B guideline & validation error memory.")
+    parser = argparse.ArgumentParser(description="Build Aspect-Contrastive RAFT guideline & validation error memory.")
     parser.add_argument("--dataset", type=str, default="rest-16", choices=["rest-16", "GERestaurant"])
     parser.add_argument("--task", type=str, default="acsa", choices=["acsa", "tasd"])
     parser.add_argument("--lang", type=str, default="en")
@@ -230,7 +230,7 @@ def main():
     parser.add_argument("--batch_size", type=int, default=16)
     parser.add_argument("--max_new_tokens", type=int, default=96)
     parser.add_argument("--guidelines_only", action="store_true", help="Only write the atomic guideline JSON and exit.")
-    parser.add_argument("--out_dir", type=str, default=os.path.join(REPO_ROOT, "results", "approach_b"))
+    parser.add_argument("--out_dir", type=str, default=os.path.join(REPO_ROOT, "outputs", "aspect_contrastive_raft"))
     args = parser.parse_args()
 
     set_seed(42)

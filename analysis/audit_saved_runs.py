@@ -5,19 +5,14 @@ from collections import Counter
 from statistics import mean
 
 import sys
-import io
-root = Path("results/approach_b")
-reference = json.loads(Path("metrics/reference.json").read_bytes()) if "--reference" in sys.argv else {}
-def exists(path):
-    return path.relative_to(root).as_posix() in reference if reference else path.exists()
-def metric_file(path):
-    if reference:
-        return io.StringIO(reference[path.relative_to(root).as_posix()])
-    return path.open(encoding="utf8")
+reference = "--reference" in sys.argv
+root = Path("results" if reference else "outputs") / "aspect_contrastive_raft"
+evals = root / ("evaluations" if reference else "evals")
+benchmarks = root / "retriever_benchmarks" if reference else root
+
 def read(path):
-    if reference:
-        return reference[path.relative_to(root).as_posix()]
-    return json.loads(path.read_text(encoding="utf8"))
+    return json.loads(path.read_bytes())
+
 def rows(path):
     with open(path,encoding="utf-8-sig",newline="") as f:
         return list(csv.DictReader(f,delimiter="\t"))
@@ -37,9 +32,9 @@ for ds in ["rest-16","GERestaurant"]:
         for i in range(1,6):
             base=f"{ds}_acsa_split{i}_lr{size}_"
             suffix=f"_{size}" if size else ""
-            paths=[root/"evals"/(base+t+suffix+"_summary.json") for t in ("no_rag","raft_k3_toperr0")]
-            if not all(exists(p) for p in paths):
-                if any(exists(p) for p in paths):
+            paths=[evals/(base+t+suffix+"_summary.json") for t in ("no_rag","raft_k3_toperr0")]
+            if not all(p.exists() for p in paths):
+                if any(p.exists() for p in paths):
                     print("Incomplete", base)
                 continue
             a,b=map(read,paths)
@@ -47,10 +42,12 @@ for ds in ["rest-16","GERestaurant"]:
             pairs.append((a,b))
             metrics=[]
             for p in paths:
-                with metric_file(Path(str(p).replace("_summary.json","_metrics.csv"))) as f:
+                with p.with_name(p.name.replace("_summary.json", "_metrics.csv")).open(encoding="utf8") as f:
                     metrics.append({r[0]:float(r[3]) for r in list(csv.reader(f))[1:]})
             for key,val in metrics[0].items():
                 cats.setdefault(key,[]).append(100*(metrics[1][key]-val))
+        if reference and len(pairs) != 5:
+            raise ValueError(f"Incomplete reference: {ds} {size}")
         if not pairs:
             continue
         print(ds,size,"pairs",len(pairs))
@@ -63,7 +60,7 @@ for ds in ["rest-16","GERestaurant"]:
             print({k:round(mean(v),3) for k,v in cats.items()})
         for k in ("tfidf_baseline","zeroshot_dense","aspect_contrastive_ft"):
             pattern = f"retriever_benchmark_{ds}_split?_lr{size}.json"
-            files = [root / k for k in reference if Path(k).match(pattern)] if reference else list(root.glob(pattern))
+            files = list(benchmarks.glob(pattern))
             if files:
                 print(k,len(files),round(100*mean(read(f)[k]["Recall@3"] for f in files),3))
 

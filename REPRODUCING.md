@@ -2,6 +2,10 @@
 
 Run commands from the repository root. The three suites are independent of the upstream paper's other baseline implementations. This distribution contains the project's own baseline notebook and RAFT runners. The original Fehle train.py, eval.py, vLLM stack and unrelated ABSA baselines are unnecessary for these paths.
 
+## Directory changes (2027-01-02)
+
+Published files are indexed in [results](results/). New runs write to `outputs/aspect_contrastive_raft/` and adapters go to `models/aspect_contrastive_raft/`. When running training and evaluation directly, the default is now `--top_err 0`. See [error memory](results/aspect_contrastive_raft/error_memory/) for ablation setup. No raw error records are bundled.
+
 ## 1. Replay scores on CPU
 
 Use Python 3.10.11. These commands need no models, review text or GPU. The audit uses the Python standard library. The replay uses the same aggregation code as training in a temporary workspace and checks every archived fold and aggregate.
@@ -13,7 +17,7 @@ python analysis/audit_three_seeds.py
 python scripts/replay_metrics.py
 ```
 
-[reference.json](metrics/reference.json) stores 91 evaluation summaries, 91 category metric tables and 44 retriever reports indexed by their relative output paths. The [individual results](results/reference/) are separate from the training cache in results/approach_b/. Replay checks both copies for consistency. The audit implements an exact sign enumeration after rounding differences. Its p-values can differ from the CV runner's SciPy Wilcoxon calculation.
+[Published results](results/) include 91 evaluation summaries, 91 category tables and 44 retriever reports. Replay verifies checksums before recomputing all eight CV summaries. New runs write to outputs/aspect_contrastive_raft/.
 
 ## 2. Set up training
 
@@ -68,7 +72,7 @@ python scripts/reproduce.py ablations
 - CV runs both languages at full, 500 and 50 with seed 42. It reuses completed folds and adds seeds 100 and 202 for English 50, saving both the two-seed and three-seed summaries. Full and 500 use rank 32, alpha 64, seven epochs and learning rate 0.00003 for both languages, as recorded in the saved adapters. The German CV settings differ from the earlier manuscript notes. The 50 runs use rank 8, alpha 8, ten epochs and 0.0003.
 - Official tests train both methods on full and 50. German full uses rank 8, alpha 16 and eight epochs. The English full No-RAG evaluation summary was absent. Its historical 83.47 micro-F1 is reported in project notes only. The runner includes a fresh matched baseline.
 - Ablations reconstruct the English fold 1 experiments from the available code and notes. The full setting uses the baseline adapter to build validation error memory, then evaluates retrieval at inference only and trains RAFT with two retrieved errors. The 50 and 500 settings use class balancing with guidelines alone. The validation memory is separate from the fold-specific training process. Treat this ablation as exploratory because validation examples may overlap the CV partition.
-- For new main runs, inspect results/approach_b/evals and the CV summaries. Run `python analysis/audit_saved_runs.py` after CV and baseline evaluation. Changing settings requires a fresh workspace or explicitly rebuilding artifacts. Model revisions, sampling, GPU kernels and retriever initialization can affect results.
+- For new main runs, inspect outputs/aspect_contrastive_raft/evals and the CV summaries. Run `python analysis/audit_saved_runs.py` after CV and baseline evaluation. Changing settings requires a fresh workspace or explicitly rebuilding artifacts. Model revisions, sampling, GPU kernels and retriever initialization can affect results.
 
 ## 5. Publication changes and verification
 
