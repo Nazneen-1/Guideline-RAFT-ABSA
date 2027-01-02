@@ -60,22 +60,52 @@ python -m pip install numpy==2.2.6 pandas==2.3.3 scipy==1.15.3
 python scripts/replay_metrics.py
 ```
 
-### Train and evaluate
+### Prepare the data
 
-Use a Python 3.10 virtual environment with CUDA-enabled PyTorch. Follow the [setup instructions](REPRODUCING.md#2-set-up-training) for GPU requirements and model access.
+Use a Python 3.10 virtual environment with CUDA-enabled PyTorch. Follow the [setup instructions](REPRODUCING.md#2-set-up-training) for GPU requirements and model access. From the repository root, install the dependencies, download the datasets and check the splits.
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/prepare_data.py --download
+python scripts/check_splits.py
+python scripts/test_pipeline.py
+```
+
+### Train and evaluate
+
+Build the English guideline bank and run the baseline and RAFT on the first Rest-16 fold.
+
+```sh
 python scripts/build_guideline_memory.py --dataset rest-16 --task acsa --lang en --guidelines_only
 python scripts/run_raft_cv.py --dataset rest-16 --task acsa --lang en --low_resource_setting 50 --splits 1
 ```
 
-The last command trains and evaluates both models on the first fold. Replace `--splits 1` with `--seeds 42 100 202` to run all five folds with three seeds. The `50` setting uses 40 training sentences per CV fold and 50 for the official test run.
+To reproduce the three-seed comparison across all five folds, use the same guideline bank and run
 
-For German reviews, use `--dataset GERestaurant --lang en` in both the guideline and CV commands. The experiments used English instructions for both languages.
+```sh
+python scripts/run_raft_cv.py --dataset rest-16 --task acsa --lang en --low_resource_setting 50 --seeds 42 100 202
+```
 
-See [REPRODUCING.md](REPRODUCING.md) for the baseline notebook, official test runs, ablations and verification notes.
+The `50` setting uses 40 training sentences per CV fold and 50 for the official test run. The runner reuses completed folds. New scores go to `outputs/aspect_contrastive_raft/`.
+
+For GERestaurant, the experiments use German reviews with English instructions. Run all five folds with seed 42 as follows.
+
+```sh
+python scripts/build_guideline_memory.py --dataset GERestaurant --task acsa --lang en --guidelines_only
+python scripts/run_raft_cv.py --dataset GERestaurant --task acsa --lang en --low_resource_setting 50 --seeds 42
+```
+
+### Run experiment suites
+
+Preview the training and evaluation steps for each suite without starting a GPU run.
+
+```sh
+python scripts/reproduce.py cv
+python scripts/reproduce.py official
+python scripts/reproduce.py ablations
+```
+
+Append `--execute` to the suite you want to run, for example `python scripts/reproduce.py cv --execute`. Use a separate checkout for ablations and prepare the baseline adapter first. See [REPRODUCING.md](REPRODUCING.md) for the baseline notebook and full experiment setup.
 
 ## Attribution and license
 
